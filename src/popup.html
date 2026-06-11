@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Eagle GIF Saver for X</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>Eagle GIF Saver for X</h1>
+      <p class="hint">Alt + right-click a GIF to save it to Eagle. X.com GIF loops can be converted from MP4 into real GIF files in-page.</p>
+
+      <label class="field">
+        <span>Tags</span>
+        <input id="tags" type="text" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span>Eagle folder ID</span>
+        <input id="folderId" type="text" autocomplete="off" placeholder="Optional">
+      </label>
+
+      <label class="check">
+        <input id="strictGifOnly" type="checkbox">
+        <span>Only save URLs that look like GIFs</span>
+      </label>
+
+      <label class="check">
+        <input id="convertXComGif" type="checkbox">
+        <span>Convert X.com (Twitter) MP4 loops to GIF</span>
+      </label>
+
+      <label class="check">
+        <input id="requireAltKey" type="checkbox">
+        <span>Require Alt + right-click</span>
+      </label>
+
+      <label class="check">
+        <input id="blockContextMenuOnX" type="checkbox">
+        <span>Block right-click menu on X.com</span>
+      </label>
+
+      <label class="check">
+        <input id="enableGenericSites" type="checkbox">
+        <span>Enable saving on non-X.com sites</span>
+      </label>
+
+      <button id="save" type="button">Save settings</button>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

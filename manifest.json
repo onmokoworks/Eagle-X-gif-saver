@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "Eagle GIF Saver for X",
+  "version": "0.9.6",
+  "description": "Save GIFs to Eagle with Alt + right-click, with first-class X.com (Twitter) support (MP4-only GIFs are converted to real GIFs in-page).",
+  "icons": {
+    "16": "src/icon-16.png",
+    "48": "src/icon-48.png",
+    "128": "src/icon-128.png"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Eagle GIF Saver for X",
+    "default_icon": {
+      "16": "src/icon-16.png",
+      "48": "src/icon-48.png",
+      "128": "src/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "src/x-com-detect.js",
+        "src/vendor/gifencoder.js",
+        "src/x-page-save.js",
+        "src/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "permissions": [
+    "contextMenus",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:41595/*",
+    "http://127.0.0.1:41595/*",
+    "https://video.twimg.com/*",
+    "https://*.twimg.com/*",
+    "https://*.giphy.com/*",
+    "https://media.tenor.com/*",
+    "https://cdn.syndication.twimg.com/*"
+  ]
+}

@@ -1,0 +1,18 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Packaging artifacts
+dist/
+*.zip
+*.crx
+*.pem
+
+# Logs
+*.log
